@@ -18,7 +18,7 @@ import {
 } from '../auth.ts';
 
 const router = Router();
-const INITIAL_ADMIN_EMAIL = 'geecreative246@gmail.com';
+const INITIAL_ADMIN_EMAIL = (process.env.INITIAL_ADMIN_EMAIL || 'geecreative246@gmail.com').trim().toLowerCase();
 
 router.get('/session', async (req, res) => {
   try {
@@ -86,8 +86,8 @@ router.post('/register', async (req, res) => {
       return;
     }
 
-    const [{ total }] = await db.select({ total: count() }).from(users);
-    const isAdmin = cleanEmail === INITIAL_ADMIN_EMAIL || total === 0;
+    // Never grant admin access merely because this is the first registered account.
+    const isAdmin = cleanEmail === INITIAL_ADMIN_EMAIL;
     const uid = `local:${crypto.randomUUID()}`;
     const passwordHash = hashPassword(password);
 
