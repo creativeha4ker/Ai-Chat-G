@@ -1,0 +1,18 @@
+{
+  "name": "G-Creative AI",
+  "short_name": "G-Creative",
+  "description": "All-in-one AI studio for Chat (English & Hausa), Photo, Coding, Music, and Video.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/src/assets/images/gcreative_brand_emblem_1796927301266.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
